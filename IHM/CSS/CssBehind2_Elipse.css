@@ -1,12 +1,12 @@
 /* ============================================================
    Voyant LED vert - Rendu design avancé (SVG)
-   Simulation effet verre / LED premium
+   Simulation effet verre / LED 
    ============================================================ */
 
 .tchmi-class-ElipseGreen
 .TcHmi_Controls_Beckhoff_TcHmiEllipse-template-svg-ellipse {
     /* Vert principal plus riche */
-    fill: #2ecc71; /* Vert "LED premium" */
+    fill: #2ecc71; /* Vert "LED " */
     /* Contour plus sombre pour effet de profondeur */
     stroke: #145a32;
     stroke-width: 2px;
@@ -22,7 +22,7 @@
 
 
 /* ------------------------------------------------------------
-   Animation de pulsation premium
+   Animation de pulsation 
    ------------------------------------------------------------ */
 
 @keyframes tchmi-led-pulse-green-svg {
