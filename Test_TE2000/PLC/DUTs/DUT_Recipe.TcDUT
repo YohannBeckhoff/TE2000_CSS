@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="DUT_Recipe" Id="{2225bbc3-c9c4-4fed-85c6-d4afd81aba2a}">
+    <Declaration><![CDATA[TYPE DUT_Recipe :
+STRUCT
+	Name:STRING:='NewPart';
+	nSpeed:LREAL:=50;
+	nPos:LREAL:=25;
+	bEnable:BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="prgIHM" Id="{225dc239-204f-4934-b6d2-760ac7998aed}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM prgIHM
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[GVL_IHM.bBit1s:=TO_UDINT(TIME()) MOD 5000>2500;
+GVL.Recette_en_Cours2[1] := GVL.Recette_en_Cours;
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

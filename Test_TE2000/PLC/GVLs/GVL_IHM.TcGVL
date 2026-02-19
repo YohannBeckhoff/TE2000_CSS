@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_IHM" Id="{2c60016c-310a-4fb9-bfad-24eeeed5e467}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	bBit1s:BOOL;
+	bCmd:BOOL;
+	nNumeric:LREAL;
+	nPieNumeric:ARRAY [0..2] OF UINT;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

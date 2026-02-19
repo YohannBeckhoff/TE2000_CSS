@@ -1,0 +1,40 @@
+<div id="Page1" data-tchmi-type="TcHmi.Controls.System.TcHmiContent" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width="100" data-tchmi-height="100" data-tchmi-width-unit="%" data-tchmi-height-unit="%">
+
+
+
+<div id="TcHmiTabNavigation_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTabNavigation" data-tchmi-height="500" data-tchmi-height-unit="px" data-tchmi-left="5" data-tchmi-left-unit="%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-top="5" data-tchmi-top-unit="%" data-tchmi-width="500" data-tchmi-width-unit="px" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-right-unit="%" data-tchmi-bottom-unit="%" data-tchmi-right="5" data-tchmi-bottom="5">
+<script data-tchmi-target-attribute="data-tchmi-tabs" type="application/json">
+[
+  {
+    "displayName": "Tor",
+    "name": "Tor",
+    "targetFile": {
+      "path": "Pages/Page1/A1Tor.content"
+    }
+  },
+  {
+    "displayName": "Commande",
+    "name": "Commande",
+    "targetFile": {
+      "path": "Pages/Page1/A2Cmd.content"
+    }
+  },
+  {
+    "displayName": "Num",
+    "name": "Num",
+    "targetFile": {
+      "path": "Pages/Page1/A3_Num.content"
+    }
+  },
+  {
+    "displayName": "Pie",
+    "name": "Pie",
+    "targetFile": {
+      "path": "Pages/Page1/A4_Pi.content"
+    }
+  }
+]
+</script>
+
+</div>
+</div>

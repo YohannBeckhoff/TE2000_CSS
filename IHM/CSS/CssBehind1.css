@@ -1,0 +1,77 @@
+.tchmi-class-Underline .TcHmi_Controls_Beckhoff_TcHmiTextblock-template-text-container {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+/* ============================================================
+   Classe CSS démonstrative pour TwinCAT HMI
+   Objectif : montrer les possibilités du CSS moderne
+   - Couleurs dynamiques
+   - Effets au survol souris (hover)
+   - Animation avec transition
+   - Feedback visuel utilisateur
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Style de base du Textblock
+   Cette règle s'applique en permanence (état normal)
+   ------------------------------------------------------------ */
+.tchmi-class-Demo
+.TcHmi_Controls_Beckhoff_TcHmiTextblock-template-text-container {
+    /* Couleur du texte en état normal "Bleu" */   
+    color: #0057b8;
+    /* Change le curseur pour indiquer un élément interactif */
+    /* Améliore l'UX (User Experience) */
+    cursor: pointer;
+    /* Définition des animations CSS */
+    /* transition permet d'animer les changements de propriétés */
+    /* Sans transition, les changements seraient instantanés */
+    transition: color 0.25s ease, /* Animation de la couleur du texte */
+    text-decoration-color 0.25s ease, /* Animation de la couleur du soulignement */
+    background-color 0.25s ease, /* Animation de la couleur de fond */
+    transform 0.2s ease; /* Animation des transformations (scale, rotate, etc.) */
+    transform: perspective(1000px) rotateY(35deg) rotateX(10deg);   /*Effet de perspective*/
+}
+
+
+    /* ------------------------------------------------------------
+   Effet au survol de la souris
+   :hover = quand le pointeur de la souris est au-dessus
+   ------------------------------------------------------------ */
+    .tchmi-class-Demo
+    .TcHmi_Controls_Beckhoff_TcHmiTextblock-template-text-container:hover {
+        /* Change la couleur du texte au survol */
+        /* Ici : texte blanc pour un fort contraste */
+        color: #ffffff;
+        /* Ajoute un fond coloré au survol */
+        /* Permet de montrer qu'un simple Textblock peut être interactif */
+        background-color: #ff6600;
+        /* Change la couleur du soulignement si présent */
+        /* Utile si text-decoration est utilisé ailleurs */
+        text-decoration-color: #ffffff;
+        /* Transformation CSS : agrandissement léger */
+        /* scale(1.05) = +5% de taille */
+        /* Effet "bouton" moderne */
+        transform: scale(1.05);
+        /* Arrondit les coins du fond */
+        /* Améliore l'aspect visuel */
+        border-radius: 4px;
+        /* Ajoute un peu d'espace autour du texte */
+        /* Evite que le fond soit collé au texte */
+        padding: 2px 6px;
+    }
+
+
+    /* ------------------------------------------------------------
+   Effet lors du clic souris
+   :active = pendant que le bouton de la souris est enfoncé
+   ------------------------------------------------------------ */
+    .tchmi-class-Demo
+    .TcHmi_Controls_Beckhoff_TcHmiTextblock-template-text-container:active {
+        /* Réduction légère de la taille */
+        /* Simule un effet d'enfoncement de bouton */
+        transform: scale(0.95);
+        /* Couleur de fond plus foncée */
+        /* Donne un feedback visuel clair du clic */
+        background-color: #cc5200;
+    }

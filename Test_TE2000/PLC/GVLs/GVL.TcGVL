@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL" Id="{19cf6ee5-f590-4129-8103-60855934d821}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	Recette_en_Cours:DUT_Recipe;
+	Recette_en_Cours2: ARRAY[1..1] OF DUT_Recipe;
+	
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

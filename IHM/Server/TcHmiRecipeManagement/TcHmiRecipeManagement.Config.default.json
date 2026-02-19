@@ -1,0 +1,84 @@
+{
+    "recipeList": {
+        "PartA": {
+            "recipeTypeName": "Recipe",
+            "values": {
+                "ADS.PLC1.GVL.Recette_en_Cours.Name": "PartA",
+                "ADS.PLC1.GVL.Recette_en_Cours.bEnable": true,
+                "ADS.PLC1.GVL.Recette_en_Cours.nPos": 100,
+                "ADS.PLC1.GVL.Recette_en_Cours.nSpeed": 50
+            }
+        },
+        "PartB": {
+            "recipeTypeName": "Recipe",
+            "values": {
+                "ADS.PLC1.GVL.Recette_en_Cours.Name": "PartB",
+                "ADS.PLC1.GVL.Recette_en_Cours.bEnable": true,
+                "ADS.PLC1.GVL.Recette_en_Cours.nPos": 100,
+                "ADS.PLC1.GVL.Recette_en_Cours.nSpeed": 50
+            }
+        },
+        "PartC": {
+            "recipeTypeName": "Recipe",
+            "values": {
+                "ADS.PLC1.GVL.Recette_en_Cours.Name": "PartC",
+                "ADS.PLC1.GVL.Recette_en_Cours.bEnable": true,
+                "ADS.PLC1.GVL.Recette_en_Cours.nPos": 100,
+                "ADS.PLC1.GVL.Recette_en_Cours.nSpeed": 50
+            }
+        }
+    },
+    "recipeTypeList": {
+        "Recipe": {
+            "members": {
+                "ADS.PLC1.GVL.Recette_en_Cours.Name": {
+                    "defaultValue": "New Part",
+                    "enabled": true,
+                    "group": "",
+                    "order": 0,
+                    "schema": {},
+                    "symbol": "ADS.PLC1.GVL.Recette_en_Cours.Name",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "ADS.PLC1.GVL.Recette_en_Cours.bEnable": {
+                    "defaultValue": false,
+                    "enabled": true,
+                    "group": "",
+                    "order": 1,
+                    "schema": {},
+                    "symbol": "ADS.PLC1.GVL.Recette_en_Cours::bEnable",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "ADS.PLC1.GVL.Recette_en_Cours.nPos": {
+                    "defaultValue": 100.0,
+                    "enabled": true,
+                    "group": "",
+                    "order": 2,
+                    "schema": {},
+                    "symbol": "ADS.PLC1.GVL.Recette_en_Cours::nPos",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "ADS.PLC1.GVL.Recette_en_Cours.nSpeed": {
+                    "defaultValue": 50.0,
+                    "enabled": true,
+                    "group": "",
+                    "order": 3,
+                    "schema": {
+                        "maximum": 1000.0,
+                        "minimum": 0.0
+                    },
+                    "symbol": "ADS.PLC1.GVL.Recette_en_Cours::nSpeed",
+                    "unit": "",
+                    "version": 1.0
+                }
+            },
+            "options": {
+                "enabled": "None"
+            },
+            "recipeTypeNames": []
+        }
+    }
+}

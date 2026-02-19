@@ -1,0 +1,438 @@
+/* ============================================================
+   FORMATION CSS – ANIMATIONS POUR TWINCAT HMI (TE2000)
+   ------------------------------------------------------------
+   Ce fichier contient des exemples pédagogiques d’animations.
+   Chaque animation est expliquée étape par étape.
+
+   BONNES PRATIQUES HMI :
+   ✔ Privilégier : transform et opacity (optimisé GPU)
+   ✖ Éviter : width, height, top, left (recalcul layout)
+   ============================================================ */
+
+
+/* ============================================================
+   1️ ROTATION CONTINUE (ex: moteur, ventilateur)
+   ============================================================ */
+
+/*
+@keyframes permet de définir les étapes d'une animation.
+
+from = état de départ
+to   = état final
+
+Ici on tourne de 0° à 360°.
+*/
+@keyframes tchmi-spin {
+    from {
+        transform: rotate(0deg); /* Position initiale */
+    }
+    to {
+        transform: rotate(360deg); /* Tour complet */
+    }
+}
+
+/*
+Classe à appliquer à un objet TE2000.
+animation: nom durée timing répétition
+linear = vitesse constante
+infinite = boucle infinie
+*/
+.tchmi-class-Spin {
+   /* animation-name: tchmi-spin;
+    animation-duration: 1s;
+    animation-iteration-count: in;
+    animation-timing-function: linear;
+    animation-play-state: running;*/
+    animation: tchmi-spin 1s linear infinite;
+    transform-origin: center; /* Centre de rotation (important pour SVG) */
+}
+
+.tchmi-class-Stop {
+    animation-play-state: paused;
+}
+
+
+/* ============================================================
+   2️ ROTATION LENTE
+   Même animation mais plus lente
+   ============================================================ */
+
+.tchmi-class-SpinSlow {
+    animation: tchmi-spin 6s linear infinite;
+    transform-origin: center;
+}
+
+
+
+/* ============================================================
+   3️ CLIGNOTEMENT (LED / ALARME)
+   ============================================================ */
+
+/*
+Animation basée sur l'opacité.
+opacity: 1 = visible
+opacity: 0 = invisible
+*/
+@keyframes tchmi-blink {
+    0%, 100% {
+        opacity: 1; /* Visible */
+    }
+
+    50% {
+        opacity: 0.2; /* Presque invisible */
+    }
+}
+
+.tchmi-class-Blink {
+    animation: tchmi-blink 1s ease-in-out infinite;
+}
+
+
+
+/* ============================================================
+   6 EFFET PULSE (agrandissement léger)
+   Idéal pour alarme douce
+   ============================================================ */
+
+@keyframes tchmi-pulse {
+    0% {
+        transform: scale(1); /* Taille normale */
+    }
+
+    50% {
+        transform: scale(1.08); /* +8% */
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tchmi-class-Pulse {
+    animation: tchmi-pulse 1.2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+
+
+/* ============================================================
+   11 TRANSLATION HORIZONTALE (Convoyeur)
+   ============================================================ */
+
+/*
+translateX déplace l’objet horizontalement
+Valeur positive → droite
+Valeur négative → gauche
+*/
+@keyframes tchmi-slide-x {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(20px);
+    }
+}
+
+.tchmi-class-SlideX {
+    animation: tchmi-slide-x 0.8s linear infinite alternate;
+    /*
+    alternate = fait l'aller-retour
+    */
+}
+
+
+
+/* ============================================================
+   12 TRANSLATION VERTICALE (Vérin)
+   ============================================================ */
+
+@keyframes tchmi-slide-y {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+.tchmi-class-SlideY {
+    animation: tchmi-slide-y 0.8s ease-in-out infinite alternate;
+}
+
+
+
+/* ============================================================
+   4 FADE IN (apparition)
+   ============================================================ */
+
+@keyframes tchmi-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.tchmi-class-FadeIn {
+    animation: tchmi-fade-in 1.4s ease forwards;
+    /*
+    forwards = conserve l'état final
+    */
+}
+
+
+
+/* ============================================================
+   5 FADE OUT (disparition)
+   ============================================================ */
+
+@keyframes tchmi-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.tchmi-class-FadeOut {
+    animation: tchmi-fade-out 0.4s ease forwards;
+}
+
+
+
+/* ============================================================
+   7 FLASH ALARME CRITIQUE (fond rouge)
+   ============================================================ */
+
+/*
+Animation sur background-color.
+⚠ Moins performant que transform mais acceptable
+pour un nombre limité d’objets.
+*/
+@keyframes tchmi-flash-red {
+    0%,100% {
+        background-color: #ff0000;
+    }
+
+    50% {
+        background-color: #550000;
+    }
+}
+
+.tchmi-class-AlarmCritical {
+    animation: tchmi-flash-red 0.6s linear infinite;
+}
+
+/* ============================================================
+   8️ tchmi-class-AlarmLow
+   ============================================================ */
+
+.tchmi-class-AlarmLow {
+    animation: tchmi-blink 2s ease-in-out infinite;
+}
+/* ============================================================
+   9️ tchmi-class-AlarmMedium
+   ============================================================ */
+
+.tchmi-class-AlarmMedium {
+    animation: tchmi-blink 1s linear infinite;
+}
+
+/* ============================================================
+   10 tchmi-class-AlarmHigh
+   ============================================================ */
+
+.tchmi-class-AlarmHigh {
+    animation: tchmi-flash-red 0.4s linear infinite;
+}
+
+/* ============================================================
+   16 EFFET PROCESS ACTIF (halo lumineux)
+   ============================================================ */
+
+/*
+box-shadow permet de créer un halo.
+rgba → gestion transparence
+*/
+@keyframes tchmi-process {
+    0% {
+        box-shadow: 0 0 0px rgba(0,255,0,0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(0,255,0,0.8);
+    }
+
+    100% {
+        box-shadow: 0 0 0px rgba(0,255,0,0.4);
+    }
+}
+
+.tchmi-class-ProcessActive {
+    animation: tchmi-process 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   1️7️ tchmi-class-Running
+   ============================================================ */
+
+@keyframes tchmi-running {
+    0% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.4);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+.tchmi-class-Running {
+    animation: tchmi-running 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   1️3 CONVOYEUR CONTINU
+   ============================================================ */
+
+@keyframes tchmi-conveyor {
+    from {
+        transform: translateX(-150%);
+    }
+    to {
+        transform: translateX(150%);
+    }
+}
+
+.tchmi-class-Conveyor {
+    animation: tchmi-conveyor 1s linear infinite;
+}
+
+
+
+/* ============================================================
+   1️4 VÉRIN EXTENSION / RETRACTION
+   ============================================================ */
+
+@keyframes tchmi-cylinder {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-30px);
+    }
+}
+
+/* Extension */
+.tchmi-class-CylinderExtend {
+    animation: tchmi-cylinder 0.5s ease forwards;
+}
+
+/* ============================================================
+   1️5️ tchmi-class-CylinderRetract
+   ============================================================ */
+/* Rétraction */
+.tchmi-class-CylinderRetract {
+    animation: tchmi-cylinder 0.5s ease reverse forwards;
+}
+
+
+
+/* ============================================================
+    TIMING FUNCTIONS (exemple pédagogique)
+   ============================================================ */
+
+/*
+linear      = vitesse constante
+ease        = accélération douce
+ease-in     = démarre lentement
+ease-out    = termine lentement
+ease-in-out = lent début + fin
+*/
+/*
+On réutilise l’animation tchmi-pulse définie plus haut.
+
+IMPORTANT :
+On garde la même animation pour comparer UNIQUEMENT
+la manière dont elle s'exécute.
+*/
+/* ------------------------------------------------------------
+   19. LINEAR
+   Vitesse constante du début à la fin.
+   Aucun effet d'accélération.
+------------------------------------------------------------ */
+
+.tchmi-class-Linear {
+    animation: tchmi-pulse 1.2s linear infinite;
+}
+
+
+/* ------------------------------------------------------------
+   20. EASE (valeur par défaut CSS)
+   Démarre doucement, accélère, puis ralentit légèrement.
+   Courbe naturelle.
+------------------------------------------------------------ */
+
+.tchmi-class-Ease {
+    animation: tchmi-pulse 1.2s ease infinite;
+}
+
+
+/* ------------------------------------------------------------
+   21. EASE-IN
+   Démarre lentement puis accélère progressivement.
+   Impression de "montée en puissance".
+------------------------------------------------------------ */
+
+.tchmi-class-EaseIn {
+    animation: tchmi-pulse 1.2s ease-in infinite;
+}
+
+
+/* ------------------------------------------------------------
+   22 EASE-OUT
+   Démarre rapidement puis ralentit à la fin.
+   Impression d'inertie ou d'arrêt progressif.
+------------------------------------------------------------ */
+
+.tchmi-class-EaseOut {
+    animation: tchmi-pulse 1.2s ease-out infinite;
+}
+
+
+/* ------------------------------------------------------------
+   23 EASE-IN-OUT
+   Démarre lentement, accélère au milieu,
+   ralentit à la fin.
+   Très utilisé en IHM industrielle.
+------------------------------------------------------------ */
+
+.tchmi-class-EaseInOut {
+    animation: tchmi-pulse 1.2s ease-in-out infinite;
+}
+
+
+/* ------------------------------------------------------------
+   18. CUBIC-BEZIER PERSONNALISÉE
+   Permet de créer une courbe totalement sur mesure.
+
+   Format :
+   cubic-bezier(x1, y1, x2, y2)
+
+   Plus les valeurs sont extrêmes,
+   plus le mouvement est dynamique.
+------------------------------------------------------------ */
+
+.tchmi-class-CustomTiming {
+    animation: tchmi-pulse 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
