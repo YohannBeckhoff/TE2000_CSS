@@ -48,6 +48,10 @@
       "attributes": {},
       "themedResources": {}
     },
+    "ColumnSpan": {
+      "attributes": {},
+      "themedResources": {}
+    },
     "Conveyor": {
       "attributes": {},
       "themedResources": {}
@@ -288,6 +292,10 @@
       "attributes": {},
       "themedResources": {}
     },
+    "NavClass": {
+      "attributes": {},
+      "themedResources": {}
+    },
     "ProcessActive": {
       "attributes": {},
       "themedResources": {}
@@ -377,10 +385,6 @@
       "themedResources": {}
     },
     "Underline": {
-      "attributes": {},
-      "themedResources": {}
-    },
-    "ColumnSpan": {
       "attributes": {},
       "themedResources": {}
     }

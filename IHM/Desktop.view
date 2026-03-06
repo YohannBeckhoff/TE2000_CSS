@@ -169,11 +169,13 @@
                     "accessRights": [],
                     "timeDisplayLayout": "TimeDateMultiLine"
                 }
-            ]</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true">
+            ]</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::RenderedHeight%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true" data-tchmi-width-mode="Value" data-tchmi-height-mode="Parent">
 
-<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
-"divider",
-"divider-left"
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "divider",
+  "divider-left",
+  "NavClass"
 ]
 </script><script data-tchmi-target-attribute="data-tchmi-navigation-items" type="application/json">[
 {

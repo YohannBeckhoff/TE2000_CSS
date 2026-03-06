@@ -1,0 +1,239 @@
+.tchmi-class-NavClass {
+    --primary: #4f46e5;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --light-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --shadow: #94a3b8;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    padding: 30px;
+    perspective: 1500px;
+}
+
+    /* Bouton Back */
+    .tchmi-class-NavClass [class*="Back-Button"] {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 28px;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transform: perspective(1000px) rotateY(-20deg) rotateX(5deg);
+        transition: all 0.4s ease;
+        box-shadow: -12px 12px 25px rgba(79, 70, 229, 0.3), 0 0 0 2px rgba(255,255,255,0.5) inset;
+        display: inline-block;
+        position: relative;
+        z-index: 10;
+        font-size: 0.9rem;
+    }
+
+        .tchmi-class-NavClass [class*="Back-Button"]:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05) translateY(-3px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.4), 0 0 0 2px rgba(255,255,255,0.8) inset;
+        }
+
+        .tchmi-class-NavClass [class*="Back-Button"]:active {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(0.98);
+        }
+
+    /* Ligne HR */
+    .tchmi-class-NavClass hr {
+        border: none;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Items */
+    .tchmi-class-NavClass tchmi-accordion-item {
+        background: var(--card-bg);
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        overflow: visible;
+        transition: all 0.4s ease;
+        display: block;
+        margin-bottom: 12px;
+        transform: perspective(1000px) rotateY(15deg) rotateX(2deg);
+        box-shadow: -8px 8px 20px rgba(148, 163, 184, 0.4), 0 0 0 1px rgba(255,255,255,0.8) inset;
+        position: relative;
+        cursor: pointer;
+    }
+
+        .tchmi-class-NavClass tchmi-accordion-item:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02) translateZ(15px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.25), 0 0 0 2px rgba(79, 70, 229, 0.2) inset;
+            border-color: rgba(79, 70, 229, 0.3);
+            z-index: 100;
+        }
+
+        /* État actif - Incandescent avec variations de lumière */
+        .tchmi-class-NavClass tchmi-accordion-item[active] {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(20px);
+            border-color: var(--accent);
+            z-index: 200;
+            animation: incandescentPulse 3s ease-in-out infinite, heatFlicker 0.1s ease-in-out infinite alternate, glowBreath 4s ease-in-out infinite;
+        }
+
+/* Animation principale - pulsation de chaleur */
+@keyframes incandescentPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), 0 0 40px rgba(245, 158, 11, 0.2), 0 0 60px rgba(234, 88, 12, 0.1), 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(245, 158, 11, 0.3) inset;
+    }
+
+    25% {
+        box-shadow: 0 0 30px rgba(245, 158, 11, 0.6), 0 0 50px rgba(245, 158, 11, 0.35), 0 0 70px rgba(234, 88, 12, 0.2), 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(245, 158, 11, 0.5) inset;
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(245, 158, 11, 0.5), 0 0 45px rgba(251, 191, 36, 0.3), 0 0 65px rgba(234, 88, 12, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(251, 191, 36, 0.4) inset;
+    }
+
+    75% {
+        box-shadow: 0 0 35px rgba(245, 158, 11, 0.7), 0 0 55px rgba(245, 158, 11, 0.4), 0 0 80px rgba(234, 88, 12, 0.25), 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(245, 158, 11, 0.6) inset;
+    }
+}
+
+/* Scintillement rapide - effet filament */
+@keyframes heatFlicker {
+    0% {
+        filter: brightness(1);
+    }
+
+    100% {
+        filter: brightness(1.05);
+    }
+}
+
+/* Respiration de lueur - variation lente */
+@keyframes glowBreath {
+    0%, 100% {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+
+    33% {
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    66% {
+        background: linear-gradient(135deg, #fef9c3, #fde047);
+    }
+}
+
+/* Header */
+.tchmi-class-NavClass tchmi-accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.tchmi-class-NavClass tchmi-accordion-item:hover tchmi-accordion-header {
+    color: var(--primary);
+}
+
+.tchmi-class-NavClass tchmi-accordion-item[active] tchmi-accordion-header {
+    color: #92400e;
+    animation: textHeat 3s ease-in-out infinite;
+}
+
+/* Animation du texte - pulsation de couleur */
+@keyframes textHeat {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(245, 158, 11, 0.5), 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 0 15px rgba(245, 158, 11, 0.8), 0 0 30px rgba(245, 158, 11, 0.5), 0 0 40px rgba(234, 88, 12, 0.3);
+    }
+}
+
+/* Icône */
+.tchmi-class-NavClass tchmi-accordion-header i {
+    display: block;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.8) inset;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.tchmi-class-NavClass tchmi-accordion-item:hover i {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3);
+}
+
+.tchmi-class-NavClass tchmi-accordion-item[active] i {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    animation: iconIncandescent 2s ease-in-out infinite;
+}
+
+/* Animation icône - lueur pulsante */
+@keyframes iconIncandescent {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(245, 158, 11, 0.6), 0 0 20px rgba(245, 158, 11, 0.4), inset 0 0 10px rgba(255, 255, 200, 0.3);
+        filter: brightness(1.1) saturate(1.1);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.9), 0 0 35px rgba(245, 158, 11, 0.6), 0 0 50px rgba(234, 88, 12, 0.3), inset 0 0 15px rgba(255, 255, 220, 0.5);
+        filter: brightness(1.3) saturate(1.2);
+    }
+}
+
+/* Texte */
+.tchmi-class-NavClass tchmi-accordion-header span {
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.tchmi-class-NavClass tchmi-accordion-item:hover span {
+    transform: translateX(8px);
+}
+
+.tchmi-class-NavClass tchmi-accordion-item[active] span {
+    transform: translateX(8px);
+    font-weight: 700;
+}
+
+/* Indicateur de chaleur - point lumineux pulsant */
+.tchmi-class-NavClass tchmi-accordion-item[active] tchmi-accordion-header::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #fff 0%, var(--accent) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: heatDot 1.5s ease-in-out infinite;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+@keyframes heatDot {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(0.8);
+        box-shadow: 0 0 5px var(--accent);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+        box-shadow: 0 0 15px var(--accent), 0 0 30px rgba(245, 158, 11, 0.5);
+    }
+}

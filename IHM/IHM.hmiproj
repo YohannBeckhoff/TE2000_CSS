@@ -172,6 +172,9 @@
     <Content Include="CSS\CssBehind_AnimationIndustrie.css">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="CSS\NavBar.css">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Faceplates\AnaDrvFaceplate_Operate.usercontrol">
       <SubType>Content</SubType>
     </Content>

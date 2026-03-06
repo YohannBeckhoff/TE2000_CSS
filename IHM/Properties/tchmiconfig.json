@@ -90,6 +90,11 @@
       "name": "CSS/CssBehind_AnimationIndustrie.css",
       "description": "",
       "type": "Stylesheet"
+    },
+    {
+      "name": "CSS/NavBar.css",
+      "description": "",
+      "type": "Stylesheet"
     }
   ],
   "userControls": [
