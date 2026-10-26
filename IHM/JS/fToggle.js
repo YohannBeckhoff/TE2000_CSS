@@ -6,7 +6,7 @@
     (function (/** @type {globalThis.TcHmi.Functions} */ Functions) {
         var IHM;
         (function (IHM) {
-            function fToggle(symbol) {
+            function fToggle() {
                 if (symbol === undefined || symbol === '')
                     return;
                 // Etape 2 : Lecture du paramètre

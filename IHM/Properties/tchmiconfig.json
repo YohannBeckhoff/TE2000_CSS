@@ -192,6 +192,7 @@
       "url": "Pages/ucPopup.usercontrol"
     }
   ],
+  "controls": [],
   "content": [
     {
       "url": "Pages/Events.content",
@@ -608,7 +609,8 @@
         }
       }
     },
-    "timer": {}
+    "timer": {},
+    "package": {}
   },
   "intervals": {},
   "trigger": [],
@@ -632,43 +634,73 @@
   "packages": [
     {
       "name": "BATR_HMI_Controls",
-      "basePath": "/BATR_HMI_Controls"
+      "basePath": "/BATR_HMI_Controls",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.BaseTemplate",
-      "basePath": "/Beckhoff.TwinCAT.HMI.BaseTemplate"
+      "basePath": "/Beckhoff.TwinCAT.HMI.BaseTemplate",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.Controls",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Controls"
+      "basePath": "/Beckhoff.TwinCAT.HMI.Controls",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.Framework",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Framework"
+      "basePath": "/Beckhoff.TwinCAT.HMI.Framework",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.Functions",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Functions"
+      "basePath": "/Beckhoff.TwinCAT.HMI.Functions",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.Motion",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Motion"
+      "basePath": "/Beckhoff.TwinCAT.HMI.Motion",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.PDFViewer",
-      "basePath": "/Beckhoff.TwinCAT.HMI.PDFViewer"
+      "basePath": "/Beckhoff.TwinCAT.HMI.PDFViewer",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.PI.ProcessLibrary",
-      "basePath": "/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary"
+      "basePath": "/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "Beckhoff.TwinCAT.HMI.ScopeControl",
-      "basePath": "/Beckhoff.TwinCAT.HMI.ScopeControl"
+      "basePath": "/Beckhoff.TwinCAT.HMI.ScopeControl",
+      "symbols": {
+        "package": {}
+      }
     },
     {
       "name": "JB.TcHmiSimpleDoubleRangeSlider",
-      "basePath": "/JB.TcHmiSimpleDoubleRangeSlider"
+      "basePath": "/JB.TcHmiSimpleDoubleRangeSlider",
+      "symbols": {
+        "package": {}
+      }
     }
   ],
   "keyboardLayouts": [

@@ -6,6 +6,30 @@
     "PASSWORD_MAXIMUM_AGE": "P90D",
     "PASSWORD_MINIMUM_LENGTH": 1,
     "USERS": {
+        "Administrator": {
+            "ALGORITHM": 1,
+            "ENABLED": true,
+            "LAST_PASSWORD_CHANGE": "2026-07-29T07:47:23.0280902Z",
+            "PASSWORD": "49aa10cb817890a8cd7cfcc17244a5d5f977374b698d6a7827f312177e7cb04fbf6008bfaac6edb3a3827678b50524d3424e5d472747f9040455b4da3c5f04ba",
+            "SALT": "yEIYflAcGR8pZEHmFOnV2o6/ddZUMacQD+FtKpWpaRJh5uazO8yGzjqI8HvT0dzgkY2wIp1d1VzrlQwYdWN3Cw==",
+            "TWO_FACTOR_AUTHENTICATION_ENABLED": false
+        },
+        "Engineer": {
+            "ALGORITHM": 1,
+            "ENABLED": true,
+            "LAST_PASSWORD_CHANGE": "2026-07-29T07:47:46.9108889Z",
+            "PASSWORD": "3234547a77022976fa318c558fcc04ddce04f0753fccf2fcc46bb435d584c184d78757ef25d8e5d667ea317e7607f94170e72b521f3b93622202ba2a30dd6f17",
+            "SALT": "ZnHYsyxdD6E3qnOsZBSMjakTISx9KZZbAh7ffiMumy1usHvWFdzeELcgqSjkmPZeCCq7MmDTdbivFTnJMUu/aw==",
+            "TWO_FACTOR_AUTHENTICATION_ENABLED": false
+        },
+        "Oper": {
+            "ALGORITHM": 1,
+            "ENABLED": true,
+            "LAST_PASSWORD_CHANGE": "2026-07-29T07:46:46.5447186Z",
+            "PASSWORD": "42e56a46fe852c8c3e5bf8654ed3dfd7472cff8f6d48b0d9efe81e3e615f8c4a37aa6bef35eb8fd2ce8b4fb799dac87f33d5c484af0f304e360c52b1df1c0b98",
+            "SALT": "6kQyDKbVADkKvxVpf070e3maazis1Onqln4VF7z/8qCeAYrUkHbP/4AsjiBVt3rseNNlAphaSSnwqOUnrYX33A==",
+            "TWO_FACTOR_AUTHENTICATION_ENABLED": false
+        },
         "__SystemAdministrator": {
             "ALGORITHM": 1,
             "ENABLED": true,

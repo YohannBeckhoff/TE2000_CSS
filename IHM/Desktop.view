@@ -5,171 +5,171 @@
 "divider",
 "divider-top"
 ]
-</script><script data-tchmi-target-attribute="data-tchmi-header-items" type="application/json">[
-                {
-                    "itemType": "Image",
-                    "priority": "2",
-                    "itemAlign": "Left",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 95.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 128.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "image": "Images/Beckhoff_Logo.svg",
-                    "altText": "Beckhoff",
-                    "targetRegion": "%ctrl%Region_Center%/ctrl%",
-                    "targetContent": "Pages/StartPage.content"
-                },
-                {
-                    "itemType": "Text",
-                    "priority": "1",
-                    "itemAlign": "Left",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 95.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 128.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "text": "IHM"
-                },
-                {
-                    "itemType": "EventLine",
-                    "priority": "5",
-                    "itemAlign": "Right",
-                    "prefWidth": 800.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 288.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "messageFormat": [
-                        {
-                            "name": "timeRaised"
-                        },
-                        {
-                            "text": " | "
-                        },
-                        {
-                            "name": "domain"
-                        },
-                        {
-                            "text": " | "
-                        },
-                        {
-                            "name": "text"
-                        }
-                    ],
-                    "filter": [
-                        {
-                            "path": "domain",
-                            "comparator": "==",
-                            "value": "TcHmiEventLogger"
-                        },
-                        {
-                            "logic": "OR"
-                        },
-                        {
-                            "path": "domain",
-                            "comparator": "==",
-                            "value": "TcHmiAlarm"
-                        }
-                    ]
-                    ,
-                    "targetRegion": "%ctrl%Region_Center%/ctrl%",
-                    "targetContent": "Pages/Events.content"
-                
-                },
-                {
-                    "itemType": "AdsState",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 160.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 48.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "adsRuntime": "TcSysService",
-                    "iconWidth": 48,
-                    "iconWidthUnit": "px",
-                    "text": "TwinCAT",
-                    "textPosition": "Left",
-                    "serverInterval": 1000,
-                    "serverDomain": "ADS",
-                    "stateImages": {
-                        "Fallback": "%tr%TwinCAT_Fallback%/tr%",
-                        "Run": "%tr%TwinCAT_Run%/tr%",
-                        "Stop": "%tr%TwinCAT_Stop%/tr%",
-                        "Config": "%tr%TwinCAT_Config%/tr%",
-                        "Exception": "%tr%TwinCAT_Exception%/tr%"
-                    }
-                },
-                {
-                    "itemType": "AdsState",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 160.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 48.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "adsRuntime": "PLC1",
-                    "iconWidth": 48,
-                    "iconWidthUnit": "px",
-                    "text": "PLC",
-                    "textPosition": "Left",
-                    "serverInterval": 1000,
-                    "serverDomain": "ADS",
-                    "stateImages": {
-                        "Fallback": "%tr%PLC_Fallback%/tr%",
-                        "Run": "%tr%PLC_Run%/tr%",
-                        "Stop": "%tr%PLC_Stop%/tr%",
-                        "Config": "%tr%PLC_Config%/tr%",
-                        "Exception": "%tr%PLC_Exception%/tr%"
-                    }
-                },
-                {
-                    "itemType": "UserManagement",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 176.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "allowLogout": true,
-                    "allowSwitchUser": false
-                },
-                {
-                    "itemType": "Time",
-                    "priority": "4",
-                    "itemAlign": "Right",
-                    "prefWidth": 128.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 96.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "timeDisplayLayout": "TimeDateMultiLine"
-                }
-            ]</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::RenderedHeight%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true" data-tchmi-width-mode="Value" data-tchmi-height-mode="Parent">
+</script><script data-tchmi-target-attribute="data-tchmi-header-items" type="application/json">
+[
+  {
+    "accessRights": [],
+    "altText": "Beckhoff",
+    "classList": [],
+    "image": "Images/Beckhoff_Logo.svg",
+    "itemAlign": "Left",
+    "itemType": "Image",
+    "minWidth": 128.0,
+    "minWidthUnit": "px",
+    "prefHeight": 95.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "2",
+    "targetContent": "Pages/StartPage.content",
+    "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "itemAlign": "Left",
+    "itemType": "Text",
+    "minWidth": 128.0,
+    "minWidthUnit": "px",
+    "prefHeight": 95.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "1",
+    "text": "IHM"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "filter": [
+      {
+        "path": "domain",
+        "comparator": "==",
+        "value": "TcHmiEventLogger"
+      },
+      {
+        "logic": "OR"
+      },
+      {
+        "path": "domain",
+        "comparator": "==",
+        "value": "TcHmiAlarm"
+      }
+    ],
+    "itemAlign": "Right",
+    "itemType": "EventLine",
+    "messageFormat": [
+      {
+        "name": "timeRaised"
+      },
+      {
+        "text": " | "
+      },
+      {
+        "name": "domain"
+      },
+      {
+        "text": " | "
+      },
+      {
+        "name": "text"
+      }
+    ],
+    "minWidth": 288.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 800.0,
+    "prefWidthUnit": "px",
+    "priority": "5",
+    "targetContent": "Pages/Events.content",
+    "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "adsRuntime": "TcSysService",
+    "classList": [],
+    "iconWidth": 48,
+    "iconWidthUnit": "px",
+    "itemAlign": "Right",
+    "itemType": "AdsState",
+    "minWidth": 48.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 160.0,
+    "prefWidthUnit": "px",
+    "priority": "3",
+    "serverDomain": "ADS",
+    "serverInterval": 1000,
+    "stateImages": {
+      "Fallback": "%tr%TwinCAT_Fallback%/tr%",
+      "Run": "%tr%TwinCAT_Run%/tr%",
+      "Stop": "%tr%TwinCAT_Stop%/tr%",
+      "Config": "%tr%TwinCAT_Config%/tr%",
+      "Exception": "%tr%TwinCAT_Exception%/tr%"
+    },
+    "text": "TwinCAT",
+    "textPosition": "Left"
+  },
+  {
+    "accessRights": [],
+    "adsRuntime": "PLC1",
+    "classList": [],
+    "iconWidth": 48,
+    "iconWidthUnit": "px",
+    "itemAlign": "Right",
+    "itemType": "AdsState",
+    "minWidth": 48.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 160.0,
+    "prefWidthUnit": "px",
+    "priority": "3",
+    "serverDomain": "ADS",
+    "serverInterval": 1000,
+    "stateImages": {
+      "Fallback": "%tr%PLC_Fallback%/tr%",
+      "Run": "%tr%PLC_Run%/tr%",
+      "Stop": "%tr%PLC_Stop%/tr%",
+      "Config": "%tr%PLC_Config%/tr%",
+      "Exception": "%tr%PLC_Exception%/tr%"
+    },
+    "text": "PLC",
+    "textPosition": "Left"
+  },
+  {
+    "accessRights": [],
+    "allowLogout": true,
+    "allowSwitchUser": true,
+    "classList": [],
+    "itemAlign": "Right",
+    "itemType": "UserManagement",
+    "minWidth": 176.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "3"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "itemAlign": "Right",
+    "itemType": "Time",
+    "minWidth": 96.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 128.0,
+    "prefWidthUnit": "px",
+    "priority": "4",
+    "timeDisplayLayout": "TimeDateMultiLine"
+  }
+]
+</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::RenderedHeight%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true" data-tchmi-width-mode="Value" data-tchmi-height-mode="Parent">
 
 <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
 [

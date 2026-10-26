@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="tchmi-html-designer">
+<head>
+  <meta charset="utf-8">
+  <title>IHM</title>
+  <meta name="tchmi-buildtime" content="2026-10-26T16:05:47">
+
+  <!-- target-densitydpi=device-dpi -->
+  <meta name="viewport" content="width=device-width"><script>
+	 TCHMI_CONSOLE_LOG_LEVEL  = 2;
+	 TCHMI_CONSOLE_LOG_TCHMISERVER_MESSAGES  = false;
+	 TCHMI_CONSOLE_LOG_ENGINEERING_COM_MESSAGES  = false;
+</script><script>
+	TCHMI_TARGET_PARTIAL = new URL(window.location.href).searchParams.get('TargetPartial') ?? undefined;
+</script><script>TCHMI_NUGET_METADATA = {
+  "BATR_HMI_Controls": {
+    "version": "1.5.5",
+    "authors": "BATR",
+    "title": "BATR_HMI_Controls",
+    "description": "BATR HMI Objects"
+  },
+  "Beckhoff.TwinCAT.HMI.BaseTemplate": {
+    "version": "14.3.258",
+    "authors": "Beckhoff",
+    "title": "BaseTemplate",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides controls for TwinCAT HMI project templates."
+  },
+  "Beckhoff.TwinCAT.HMI.Controls": {
+    "version": "14.3.277",
+    "authors": "Beckhoff",
+    "title": "Controls",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the controls for the TwinCAT HMI client."
+  },
+  "Beckhoff.TwinCAT.HMI.EcDiagnostics": {
+    "version": "22.0.7303",
+    "authors": "Beckhoff",
+    "title": "EcDiagnostics",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the extension for the TwinCAT HMI Server to enable the fieldbus diagnostics of EtherCAT topologies in TwinCAT HMI applications."
+  },
+  "Beckhoff.TwinCAT.HMI.EventLogger": {
+    "version": "22.0.7066",
+    "authors": "Beckhoff",
+    "title": "EventLogger",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the extension for the TwinCAT HMI Server to support alarms and messages of the TwinCAT 3 EventLogger."
+  },
+  "Beckhoff.TwinCAT.HMI.Framework": {
+    "version": "14.3.258",
+    "authors": "Beckhoff",
+    "title": "Framework",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the client framework for the TwinCAT HMI."
+  },
+  "Beckhoff.TwinCAT.HMI.Functions": {
+    "version": "14.3.258",
+    "authors": "Beckhoff",
+    "title": "Functions",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides functions for use in the \"Actions and Conditions Editor\" and symbol expressions."
+  },
+  "Beckhoff.TwinCAT.HMI.Motion": {
+    "version": "14.3.258",
+    "authors": "Beckhoff",
+    "title": "Motion",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides a control to display the data of an axis and interact with it."
+  },
+  "Beckhoff.TwinCAT.HMI.PDFViewer": {
+    "version": "14.3.258",
+    "authors": "Beckhoff",
+    "title": "PDFViewer",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides a PDF.js based control to view PDF documents in TwinCAT HMI applications."
+  },
+  "Beckhoff.TwinCAT.HMI.PI.ProcessLibrary": {
+    "version": "14.6.17",
+    "authors": "Beckhoff",
+    "title": "ProcessLibrary",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides a library of controls for process objects like e.g. valves, pumps, tanks that are equipped with faceplates and additional functionalities."
+  },
+  "Beckhoff.TwinCAT.HMI.RecipeManagement": {
+    "version": "22.0.7303",
+    "authors": "Beckhoff",
+    "title": "RecipeManagement",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides a Recipe Management extension for the TwinCAT HMI Server."
+  },
+  "Beckhoff.TwinCAT.HMI.Scope": {
+    "version": "14.2.6818",
+    "authors": "Beckhoff",
+    "title": "Scope Extension",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the extension for the TwinCAT HMI Server to enable TwinCAT Scope support for analysis and charting in TwinCAT HMI applications."
+  },
+  "Beckhoff.TwinCAT.HMI.ScopeControl": {
+    "version": "14.3.154",
+    "authors": "Beckhoff",
+    "title": "ScopeControl",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides a control for analysis and charting of TwinCAT Scope data in TwinCAT HMI applications."
+  },
+  "Beckhoff.TwinCAT.HMI.Server.Engineering": {
+    "version": "22.0.7303",
+    "authors": "Beckhoff",
+    "title": "TcHmiSrv",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides the TwinCAT HMI Server for the engineering."
+  },
+  "Beckhoff.TwinCAT.HMI.SqliteHistorize": {
+    "version": "22.0.7066",
+    "authors": "Beckhoff",
+    "title": "SqliteHistorize",
+    "description": "TwinCAT HMI is a development environment for web-based HMIs (Human Machine Interfaces). This package provides an extension for the TwinCAT HMI Server to historize data with SQLite."
+  },
+  "JB.TcHmiSimpleDoubleRangeSlider": {
+    "version": "1.1.0",
+    "authors": "Jack Borelius",
+    "title": "TcHmiSimpleDoubleRangeSlider",
+    "description": "Simple Double Range Slider"
+  },
+  "Microsoft.TypeScript.MSBuild": {
+    "version": "5.9.3",
+    "authors": "Microsoft",
+    "title": "Microsoft.TypeScript.MSBuild",
+    "description": "The TypeScript MSBuild task, and matching compiler version."
+  }
+};
+</script>
+
+  <script>
+		TCHMI_ENGINEERING = true;
+		TCHMI_DESIGNER = true;
+		TCHMI_CONFIG_OVERRIDE = {
+			"basePath": "Beckhoff.TwinCAT.HMI.Framework",
+			"tcHmiServer": {
+				"websocketOverwrite": {
+					"host": "127.0.0.1",
+					"port": 3002
+				},
+				"websocketIntervalTime": 200
+			}
+		};
+
+   	    window.onload = function load() {
+			if ((!('TcHmi' in window) || !window.TcHmi.System) && document.body) {
+				document.body.style.background = '#C8C8C8';
+				document.body.innerHTML = 'TwinCAT HMI Framework could not be loaded.';
+			}
+			window.onload = null;
+		};
+  </script>
+  <script type="importmap">
+{
+  "imports": {
+    "BATR_HMI_Controls/": "./BATR_HMI_Controls/",
+    "BATR_HMI_Controls": "./BATR_HMI_Controls/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.BaseTemplate/": "./Beckhoff.TwinCAT.HMI.BaseTemplate/",
+    "Beckhoff.TwinCAT.HMI.BaseTemplate": "./Beckhoff.TwinCAT.HMI.BaseTemplate/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.Controls/": "./Beckhoff.TwinCAT.HMI.Controls/",
+    "Beckhoff.TwinCAT.HMI.Controls": "./Beckhoff.TwinCAT.HMI.Controls/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.Framework/": "./Beckhoff.TwinCAT.HMI.Framework/",
+    "Beckhoff.TwinCAT.HMI.Framework": "./Beckhoff.TwinCAT.HMI.Framework/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.Functions/": "./Beckhoff.TwinCAT.HMI.Functions/",
+    "Beckhoff.TwinCAT.HMI.Functions": "./Beckhoff.TwinCAT.HMI.Functions/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.Motion/": "./Beckhoff.TwinCAT.HMI.Motion/",
+    "Beckhoff.TwinCAT.HMI.Motion": "./Beckhoff.TwinCAT.HMI.Motion/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.PDFViewer/": "./Beckhoff.TwinCAT.HMI.PDFViewer/",
+    "Beckhoff.TwinCAT.HMI.PDFViewer": "./Beckhoff.TwinCAT.HMI.PDFViewer/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/": "./Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/",
+    "Beckhoff.TwinCAT.HMI.PI.ProcessLibrary": "./Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/index.esm.js",
+    "Beckhoff.TwinCAT.HMI.ScopeControl/": "./Beckhoff.TwinCAT.HMI.ScopeControl/",
+    "Beckhoff.TwinCAT.HMI.ScopeControl": "./Beckhoff.TwinCAT.HMI.ScopeControl/index.esm.js",
+    "JB.TcHmiSimpleDoubleRangeSlider/": "./JB.TcHmiSimpleDoubleRangeSlider/",
+    "JB.TcHmiSimpleDoubleRangeSlider": "./JB.TcHmiSimpleDoubleRangeSlider/index.esm.js"
+  },
+  "scopes": {}
+}
+</script>
+
+<script src="/Beckhoff.TwinCAT.HMI.Framework/EsHelper.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/Lib/jquery.min.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/Lib/acorn.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/TcHmiFramework.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiControl/TcHmiControl.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiContainerControl/TcHmiContainerControl.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiPartial/TcHmiPartial.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiPopup/TcHmiPopup.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiContainer/TcHmiContainer.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiContent/TcHmiContent.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiGrid/TcHmiGrid.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiHtmlHost/TcHmiHtmlHost.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiUserControl/TcHmiUserControl.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiView/TcHmiView.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiRegion/TcHmiRegion.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Framework/dist/Controls/System/TcHmiUserControlHost/TcHmiUserControlHost.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiCallbackManager/TcHmiCallbackManager.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiContentTabs/TcHmiContentTabs.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiAccordion/TcHmiAccordion.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/TcHmiCharting/TcHmiCharting.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiDirectoryBrowser/TcHmiDirectoryBrowser.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiPopups/TcHmiPopups.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiBanners/TcHmiBanners.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiJsonEditors/TcHmiJsonEditors.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiInteractiveWrite/TcHmiInteractiveWrite.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiSplitView/TcHmiSplitView.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiSevenSegmentElement/TcHmiSevenSegmentElement.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/Helpers/TcHmiValueBuffer/TcHmiValueBuffer.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiEventGrid/EventClassesProvider/EventClassesProvider.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiAccordionRegion/TcHmiAccordionRegion.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiAdsState/TcHmiAdsState.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiAudio/TcHmiAudio.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiButton/TcHmiButton.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiBarChart/TcHmiBarChart.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiCheckbox/TcHmiCheckbox.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiCombobox/TcHmiCombobox.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiDatagrid/TcHmiDatagrid.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiDateTimeDisplay/TcHmiDateTimeDisplay.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiDateTimeInput/TcHmiDateTimeInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiDateTimePicker/TcHmiDateTimePicker.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiEllipse/TcHmiEllipse.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiEventGrid/TcHmiEventGrid.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiEventLine/TcHmiEventLine.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiFileExplorer/TcHmiFileExplorer.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiHorizontalBarChart/TcHmiHorizontalBarChart.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiIFrame/TcHmiIFrame.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiImage/TcHmiImage.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiInput/TcHmiInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiKeyboard/TcHmiKeyboard.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/UiProvider/TcHmiKeyboard/TcHmiKeyboard.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiPieChart/TcHmiPieChart.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/UiProvider/TcHmiPopups/TcHmiPopups.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiLine/TcHmiLine.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiLinearGauge/TcHmiLinearGauge.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiLineChart/TcHmiLineChart.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiLoadingSpinner/TcHmiLoadingSpinner.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiLocalizationSelect/TcHmiLocalizationSelect.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiNumericInput/TcHmiNumericInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiObjectBrowser/TcHmiObjectBrowser.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiPasswordInput/TcHmiPasswordInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiPermissionManagement/TcHmiPermissionManagement.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiPolygon/TcHmiPolygon.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiPolyline/TcHmiPolyline.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiProgressBar/TcHmiProgressBar.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiRadialGauge/TcHmiRadialGauge.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiRadioButton/TcHmiRadioButton.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiRecipeEdit/TcHmiRecipeEdit.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiRecipeSelect/TcHmiRecipeSelect.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiRectangle/TcHmiRectangle.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiSparkline/TcHmiSparkline.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiSpinboxInput/TcHmiSpinboxInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiStateImage/TcHmiStateImage.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTabNavigation/TcHmiTabNavigation.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTachometer/TcHmiTachometer.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTextblock/TcHmiTextblock.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTextbox/TcHmiTextbox.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiThemeSelect/TcHmiThemeSelect.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiThermometer/TcHmiThermometer.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTimespanInput/TcHmiTimespanInput.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTimespanPicker/TcHmiTimespanPicker.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiToggleButton/TcHmiToggleButton.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiToggleSwitch/TcHmiToggleSwitch.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTreeView/TcHmiTreeView.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTrendLineChart/TcHmiTrendLineChart.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiTrendSparkline/TcHmiTrendSparkline.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiUserGuidance/TcHmiUserGuidance.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiUserManagement/TcHmiUserManagement.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Controls/dist/TcHmiVideo/TcHmiVideo.esm.js" type="module"></script>
+<script src="/BATR_HMI_Controls/NumericInputEx/NumericInputEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/TextboxEx/TextboxEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/PasswordInputEx/PasswordInputEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/LedToggleButton/LedToggleButton.js" defer=""></script>
+<script src="/BATR_HMI_Controls/ArrayToTable/ArrayToTable.js" defer=""></script>
+<script src="/BATR_HMI_Controls/LedTapButton/LedTapButton.js" defer=""></script>
+<script src="/BATR_HMI_Controls/SensorEx/SensorEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/MotionIndicator/MotionIndicator.js" defer=""></script>
+<script src="/BATR_HMI_Controls/CounterEx/CounterEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/ColorPicker/ColorPicker.js" defer=""></script>
+<script src="/BATR_HMI_Controls/PopupEx/PopupEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/PopupFunction.js" defer=""></script>
+<script src="/BATR_HMI_Controls/DropdownMenuEx/DropdownMenuEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/ComboboxPopup.js" defer=""></script>
+<script src="/BATR_HMI_Controls/FlyOutPopupEx.js" defer=""></script>
+<script src="/BATR_HMI_Controls/JS/toastr/toastr.min.js" defer=""></script>
+<script src="/BATR_HMI_Controls/FlyOutPopupBasic.js" defer=""></script>
+<script src="/BATR_HMI_Controls/JS/toastr/toastr.min.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiAccordionNavigation.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiBreadcrumb.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiBurgerMenu.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiHeader.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiNavigation.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.BaseTemplate/dist/TcHmiResponsiveBehaviour.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ActivateRecipe.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/BigIntToNumber.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/CheckAccess.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/CheckBinding.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/CheckBindingEx.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Concatenate.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ConvertBooleanToEnum.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ConvertBooleanToVisibility.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/CreateAuditLogEntry.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/CreateBinding.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Decrement.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/DownloadRecipes.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/DownloadRecipeTypes.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/EnumToString.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/EnumToMemberName.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ExportEvents.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ForceLogout.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ForceLogoutEx.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/FormatString.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GaugeValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetAutoOpenSystemKeyboard.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetElementByIndex.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetLocale.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetLocalizedText.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetRegisteredLocales.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GetTheme.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/GoToLoginPage.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Increment.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/IsSafeInteger.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/LineChartTooltipFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Log.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Login.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/LoginEx.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Logout.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/LogoutEx.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/NumberToBigInt.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/NumberToSolidColor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/RemoveBinding.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetAttributeToThemeValue.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetAutoOpenSystemKeyboard.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetElementByIndex.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetLocaleEx.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetLocale.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SetTheme.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/StartInterval.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/StopInterval.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/SymbolExists.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/TeachAsNewRecipe.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/Wait.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/TeachRecipe.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ToDateString.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ToDateTimeString.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ToLowerCase.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ToTimeString.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/ToUpperCase.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/TrimToLength.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Functions/UploadRecipeFiles.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.Motion/TcHmiMotionControl/TcHmiMotionControl.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PDFViewer/dist/TcHmiPdfViewer.esm.js" type="module"></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Enums/MTP/MTPEnums.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Enums/LabelEnums.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/baseProcessObject/baseProcessObject.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/ProcessObject/ProcessObject.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/Service/Service.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/baseAgitator/baseAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Blowers/baseBlower/baseBlower.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/baseTank/baseTank.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Columns/baseColumn/baseColumn.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/baseCompressor/baseCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Conveyors/baseConveyor/baseConveyor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/baseDrive/baseDrive.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Filters/baseFilter/baseFilter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/baseTermination/baseTermination.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/baseHeatExchanger/baseHeatExchanger.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/baseLiquidPump/baseLiquidPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/baseValve/baseValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/baseFourWayValve/baseFourWayValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/baseThreeWayTypeValve/baseThreeWayTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/TankDishedEnds/TankDishedEnds.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/GeneralValve/GeneralValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/LiquidPump/LiquidPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/PIDController/PIDController.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/ValueView/ValueView.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/GeneralHeatExchanger/GeneralHeatExchanger.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/GeneralTank/GeneralTank.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/GeneralAgitator/GeneralAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/PropellerAgitator/PropellerAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/GeneralMotor/GeneralMotor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/ACMotor/ACMotor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/DirectedTermination/DirectedTermination.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/Termination/Termination.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/DCMotor/DCMotor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/GeneralGenerator/GeneralGenerator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/ACGenerator/ACGenerator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/DCGenerator/DCGenerator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/GeneralTurbine/GeneralTurbine.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Drives/Gear/Gear.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/AnchorAgitator/AnchorAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/CrossBeamAgitator/CrossBeamAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/DiskAgitator/DiskAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/FlateBladePaddleAgitator/FlateBladePaddleAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/GatPaddleAgitator/GatPaddleAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/HelicalAgitator/HelicalAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/ImpellerAgitator/ImpellerAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Agitators/TurbineAgitator/TurbineAgitator.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/MShapeHeatExchanger/MShapeHeatExchanger.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/Container/Container.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/SphericalVessel/SphericalVessel.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/VesselDishedEndsOnLegs/VesselDishedEndsOnLegs.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/VesselDishedRoofConicalBottom/VesselDishedRoofConicalBottom.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Tanks/SphericalVesselOnLegs/SphericalVesselOnLegs.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/AnalogValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/BinaryValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/TernaryValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/MTP/MTPUnitValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/MTP/MTPStateValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/AnalogCompressionValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/AngleBallTypeValve/AngleBallTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/AngleGlobeTypeValve/AngleGlobeTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/AngleTypeValve/AngleTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/BallTypeValve/BallTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/ButterflyTypeForm1Valve/ButterflyTypeForm1Valve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/ControlTypeValve/ControlTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/GateTypeValve/GateTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/GlobeTypeValve/GlobeTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/NeedleTypeValve/NeedleTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/ThreeWayTypeValve/ThreeWayTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/ThreeWayBallTypeValve/ThreeWayBallTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/ThreeWayGlobeTypeValve/ThreeWayGlobeTypeValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/ElectricalHeaterForVessel/ElectricalHeaterForVessel.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/HeatingCoolingJacketForVessel/HeatingCoolingJacketForVessel.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/GeneralCompressor/GeneralCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Blowers/GeneralBlower/GeneralBlower.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Columns/GeneralColumn/GeneralColumn.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Columns/GeneralTrayColumn/GeneralTrayColumn.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/HeatingCoolingJacketForVesselDished/HeatingCoolingJacketForVesselDished.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/MTP/MTPIsCommandEnabled.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/GlobeTypeSafetyValve/GlobeTypeSafetyValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/AngleGlobeTypeSafetyValve/AngleGlobeTypeSafetyValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/MTP/MTPUpdateServiceParameters.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/General/LockView/LockView.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/CentrifugalPump/CentrifugalPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/GearPump/GearPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/ScrewPump/ScrewPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/ProgressiveCavityPump/ProgressiveCavityPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/ReciprocatingPistonPump/ReciprocatingPistonPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/DiaphragmPump/DiaphragmPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/LiquidPumps/JetPump/JetPump.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/CentrifugalCompressor/CentrifugalCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/ReciprocatingPistonCompressor/ReciprocatingPistonCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/DiaphragmCompressor/DiaphragmCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/TurboCompressor/TurboCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/RollerVaneCompressor/RollerVaneCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/RotaryCompressor/RotaryCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/ScrewCompressor/ScrewCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/LiquidRingCompressor/LiquidRingCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Compressors/JetCompressor/JetCompressor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Functions/MapValueFormatter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Filters/GeneralLiquidFilter/GeneralLiquidFilter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Filters/BagLiquidFilter/BagLiquidFilter.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Conveyors/ScrewConveyor/ScrewConveyor.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/HeatExchangers/StraightTubesHeatExchanger/StraightTubesHeatExchanger.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.PI.ProcessLibrary/Valves/FourWayValve/FourWayValve.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.ScopeControl/TcHmiScopeControl/TcHmiScopeControl.js" defer=""></script>
+<script src="/Beckhoff.TwinCAT.HMI.ScopeControl/ScopeDisableCellClassesProvider/ScopeDisableCellClassesProvider.js" defer=""></script>
+<script src="/JB.TcHmiSimpleDoubleRangeSlider/TcHmiSimpleDoubleRangeSliderControl/TcHmiSimpleDoubleRangeSliderControl.js" defer=""></script>
+<script src="/JS/fCloseHMI.js" defer=""></script>
+<script src="/JS/MyFunction.js" defer=""></script>
+<script src="/JS/CodeBehindJs1.js" defer=""></script>
+<script src="/JS/fToggle.js" defer=""></script>
+</head>
+<body class="tchmi-body-designer">
+	<div id="Desktop" data-tchmi-type="TcHmi.Controls.System.TcHmiView" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width-unit="%" data-tchmi-width="100" data-tchmi-height-unit="%" data-tchmi-height="100" data-tchmi-background-image-width-unit="%" data-tchmi-background-image-height-unit="%" data-tchmi-background-image-width="100" data-tchmi-background-image-height="100" data-tchmi-creator-partial-key="/Desktop.view">
+  
+<div id="Header_Top" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiHeader" data-tchmi-height="80" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+"divider",
+"divider-top"
+]
+</script><script data-tchmi-target-attribute="data-tchmi-header-items" type="application/json">
+[
+  {
+    "accessRights": [],
+    "altText": "Beckhoff",
+    "classList": [],
+    "image": "Images/Beckhoff_Logo.svg",
+    "itemAlign": "Left",
+    "itemType": "Image",
+    "minWidth": 128.0,
+    "minWidthUnit": "px",
+    "prefHeight": 95.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "2",
+    "targetContent": "Pages/StartPage.content",
+    "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "itemAlign": "Left",
+    "itemType": "Text",
+    "minWidth": 128.0,
+    "minWidthUnit": "px",
+    "prefHeight": 95.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "1",
+    "text": "IHM"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "filter": [
+      {
+        "path": "domain",
+        "comparator": "==",
+        "value": "TcHmiEventLogger"
+      },
+      {
+        "logic": "OR"
+      },
+      {
+        "path": "domain",
+        "comparator": "==",
+        "value": "TcHmiAlarm"
+      }
+    ],
+    "itemAlign": "Right",
+    "itemType": "EventLine",
+    "messageFormat": [
+      {
+        "name": "timeRaised"
+      },
+      {
+        "text": " | "
+      },
+      {
+        "name": "domain"
+      },
+      {
+        "text": " | "
+      },
+      {
+        "name": "text"
+      }
+    ],
+    "minWidth": 288.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 800.0,
+    "prefWidthUnit": "px",
+    "priority": "5",
+    "targetContent": "Pages/Events.content",
+    "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "adsRuntime": "TcSysService",
+    "classList": [],
+    "iconWidth": 48,
+    "iconWidthUnit": "px",
+    "itemAlign": "Right",
+    "itemType": "AdsState",
+    "minWidth": 48.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 160.0,
+    "prefWidthUnit": "px",
+    "priority": "3",
+    "serverDomain": "ADS",
+    "serverInterval": 1000,
+    "stateImages": {
+      "Fallback": "%tr%TwinCAT_Fallback%/tr%",
+      "Run": "%tr%TwinCAT_Run%/tr%",
+      "Stop": "%tr%TwinCAT_Stop%/tr%",
+      "Config": "%tr%TwinCAT_Config%/tr%",
+      "Exception": "%tr%TwinCAT_Exception%/tr%"
+    },
+    "text": "TwinCAT",
+    "textPosition": "Left"
+  },
+  {
+    "accessRights": [],
+    "adsRuntime": "PLC1",
+    "classList": [],
+    "iconWidth": 48,
+    "iconWidthUnit": "px",
+    "itemAlign": "Right",
+    "itemType": "AdsState",
+    "minWidth": 48.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 160.0,
+    "prefWidthUnit": "px",
+    "priority": "3",
+    "serverDomain": "ADS",
+    "serverInterval": 1000,
+    "stateImages": {
+      "Fallback": "%tr%PLC_Fallback%/tr%",
+      "Run": "%tr%PLC_Run%/tr%",
+      "Stop": "%tr%PLC_Stop%/tr%",
+      "Config": "%tr%PLC_Config%/tr%",
+      "Exception": "%tr%PLC_Exception%/tr%"
+    },
+    "text": "PLC",
+    "textPosition": "Left"
+  },
+  {
+    "accessRights": [],
+    "allowLogout": true,
+    "allowSwitchUser": true,
+    "classList": [],
+    "itemAlign": "Right",
+    "itemType": "UserManagement",
+    "minWidth": 176.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 288.0,
+    "prefWidthUnit": "px",
+    "priority": "3"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "itemAlign": "Right",
+    "itemType": "Time",
+    "minWidth": 96.0,
+    "minWidthUnit": "px",
+    "prefHeight": 48.0,
+    "prefHeightUnit": "px",
+    "prefWidth": 128.0,
+    "prefWidthUnit": "px",
+    "priority": "4",
+    "timeDisplayLayout": "TimeDateMultiLine"
+  }
+]
+</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::RenderedHeight%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true" data-tchmi-width-mode="Value" data-tchmi-height-mode="Parent">
+
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "divider",
+  "divider-left",
+  "NavClass"
+]
+</script><script data-tchmi-target-attribute="data-tchmi-navigation-items" type="application/json">[
+{
+ "id": "StartPage",
+ "name": "%l%L_StartPage%/l%",
+ "content": "Pages/StartPage.content",
+ "icon": "%tr%TR_Icon_StartPage_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_StartPage_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_StartPage_pressed%/tr%"},
+{
+ "id": "Page1",
+ "name": "%l%L_Page1%/l%",
+ "content": "Pages/Page1.content",
+ "icon": "%tr%TR_Icon_Page1_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Page1_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Page1_pressed%/tr%"},
+{
+ "id": "Page2",
+ "name": "%l%L_Page2%/l%",
+ "content": "Pages/Page2.content",
+ "icon": "%tr%TR_Icon_Page2_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Page2_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Page2_pressed%/tr%"},
+{
+ "id": "Page3",
+ "name": "%l%L_Page3%/l%",
+ "content": "Pages/Page3.content",
+ "icon": "%tr%TR_Icon_Page3_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Page3_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Page3_pressed%/tr%"},
+{
+ "id": "Page4",
+ "name": "%l%L_Page4%/l%",
+ "content": "Pages/Page4.content",
+ "icon": "%tr%TR_Icon_Page4_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Page4_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Page4_pressed%/tr%"},
+{
+ "id": "Events",
+ "name": "%l%L_Events%/l%",
+ "content": "Pages/Events.content",
+ "icon": "%tr%TR_Icon_Events_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Events_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Events_pressed%/tr%"},
+{
+ "id": "Settings",
+ "name": "%l%L_Settings%/l%",
+ "content": "Pages/Settings.content",
+ "icon": "%tr%TR_Icon_Settings_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Settings_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Settings_pressed%/tr%"}
+]</script></div><div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="%ctrl%Accordion_Navigation_Left::Width%/ctrl%" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="0" data-tchmi-right="0">
+
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json"></script></div><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[ 
+                {   
+                    "event": "%ctx%owner::RenderedWidth%/ctx%", 
+                    "actions": [ 
+                        {  
+                            "objectType": "Function",
+                            "active": true,  
+                            "fn":  "TcHmiResponsiveBehaviour", 
+                            "fnParams": [ 
+                                {  
+                                    "objectType": "Symbol",  
+                                    "valueType":  "tchmi:general#/definitions/String",  
+                                    "symbolExpression":  "%i%MediaQueryList%/i%" 
+                                }, 
+                                {  
+                                    "objectType": "Symbol", 
+                                    "valueType": "tchmi:general#/definitions/String", 
+                                    "symbolExpression": "%i%AffectedControls%/i%" 
+                                }
+                            ], 
+                            "asyncWait": true 
+                        } 
+                    ] 
+                } 
+            ]</script></div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
     "ALLOW_REMOTE_ADMIN": true,
-    "AUTO_LOGINUSER": "",
+    "AUTO_LOGINUSER": "Oper",
     "AUTO_LOGOFF": "P30D",
     "BASE_HMI_URL": "",
     "CACHEENABLED": true,
@@ -378,12 +378,18 @@
     "RECORDING_MESSAGE_MAX_LENGTH": 5120,
     "REMOTESERVERS": {},
     "REMOTESERVERS_CERTIFICATES": [],
-    "REQUIREAUTH": 0,
+    "REQUIREAUTH": 1,
     "REQUIRE_CLIENT_CERTIFICATE": false,
     "SAMESITE_ATTRIBUTE": 2,
     "SELFSIGNEDROOTCA": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVJekNDQXd1Z0F3SUJBZ0lKQU03c1FRZUU5Z1ZwTUEwR0NTcUdTSWIzRFFFQkN3VUFNRVl4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4R2pBWUJnTlZCQU1NRVZsdgphR0Z1YmswdFRtSXdNbDl5YjI5ME1CNFhEVEkyTURFeU9URTBOREkxTWxvWERUSTVNREV5T1RBNE5ESTFNbG93ClJqRUxNQWtHQTFVRUJoTUNSRVV4R3pBWkJnTlZCQW9NRWxSM2FXNURRVlFnU0UxSklGTmxjblpsY2pFYU1CZ0cKQTFVRUF3d1JXVzlvWVc1dVRTMU9ZakF5WDNKdmIzUXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBdwpnZ0VLQW9JQkFRRDcybWE3Ry9WT09UejNlWmF6d0Z5a3k4U2ZsRG9NdWE3SWQ1dDZ5UFdEVGpWZWFRZEwxMVEvCjFTSGwzeGk5bXFwbzJkbzBtTDRyNkQ0cWVCUDZDdWdaVDgzeGg1d0oyUTRWeFVpcHpHdytESUdwVWtiWUYxOVIKKytWUXF4MVFFanlWeWlpTEFRV3RENkhnK2dnR1lFOE1UT25rbUtVcXhJNEx2Q1V2WDFpQ2JrVUo1SjRFS0RZNgp6cUJJOVF2bkZ3L1RqQVJQQzM2SGU0SzdZWHN1TnpRKzZWZ3RibUN1NnMyMUNSZlJKUEJsdVdzTVFsWHd6VkxECm5Pb3pFNDdiVFJSZzY4NWFDMnB5SUt0VjIrN25LOUxRMVkzaWsvSDVMVVJiOXQ2UEVCdC9ZcEtGa1UvMlN6cC8KMEsvL2VXakU1UytKZW1EMTY0RDcrZnZ2VEJhNXJHak5BZ01CQUFHamdnRVNNSUlCRGpDQjJ3WURWUjBSQklIVApNSUhRZ2dsc2IyTmhiR2h2YzNTSEJIOEFBQUdIRUFBQUFBQUFBQUFBQUFBQUFBQUFBQUdDREZsdmFHRnViazB0ClRtSXdNb0laV1c5b1lXNXVUUzFPWWpBeUxtSmxZMnRvYjJabUxtTnZiWWNFQ2k0RkE0Y0V3S2dCZjRjRXdLaHQKQVljRXdLakxBWWNRS2dFT0Nnd1NXb0FJd1pQbDJGcm14NGNRS2dFT0Nnd1NXb0RYc3BlazJaYTJPWWNRL29BQQpBQUFBQUFBWFRLbXRNT1JYRzRjUS9vQUFBQUFBQUFBZ0ZyTVl3cjkveUljUS9vQUFBQUFBQUFDZncyYzMrL1dsCm1JY1Evb0FBQUFBQUFBRGNqSEt3V1FXNzlUQWRCZ05WSFE0RUZnUVVjVWwwanlZVG9SazAzajJnT1FIL0xkUUEKVzBnd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQU96VGx6VjdQSC9jOApzeUZYU2pTQVFSVjlxTlh3aC8yQ1BQcG9PUSsrSlo2M1F6ek91SEN4dzF6dXphclNmU0RvL05HZnBndERtU0VuClJoWHBJYXkxbnM1cVJETzZNdGpPY3lHYWxCMmdmeGhCYkZTWTlMUVVEcm1mOVQwQXZhdDdGemlvemNHdXpyZnMKTzZCZ2QrVVYybko1cldJM3h6eHk4YjROKzZEYjRpSE1pRWluM2NmYjNRaTRCYkF3Q1FFTG5vdUdyVmxKNXZIYwoxY3R2MkhWZXdtS0RrUXM4Y3lTb3ltWjErblBmSzRodmNWUnZGSElsWFlWaU4yL2U0TmdHVjEwMENJNVlUclA4CjdxVE4ycXoyNkM3YzJFanNsOTl2emdhQ080MDdiMjhTYnlRSlFRa2dQUG1XU2hqeWdRdjBONGR0ZDRaQlhZeHUKampMQy90eUJUUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
     "SELFSIGNEDROOTCAKEY": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2UUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktjd2dnU2pBZ0VBQW9JQkFRRDcybWE3Ry9WT09UejMKZVphendGeWt5OFNmbERvTXVhN0lkNXQ2eVBXRFRqVmVhUWRMMTFRLzFTSGwzeGk5bXFwbzJkbzBtTDRyNkQ0cQplQlA2Q3VnWlQ4M3hoNXdKMlE0VnhVaXB6R3crRElHcFVrYllGMTlSKytWUXF4MVFFanlWeWlpTEFRV3RENkhnCitnZ0dZRThNVE9ua21LVXF4STRMdkNVdlgxaUNia1VKNUo0RUtEWTZ6cUJJOVF2bkZ3L1RqQVJQQzM2SGU0SzcKWVhzdU56USs2Vmd0Ym1DdTZzMjFDUmZSSlBCbHVXc01RbFh3elZMRG5Pb3pFNDdiVFJSZzY4NWFDMnB5SUt0VgoyKzduSzlMUTFZM2lrL0g1TFVSYjl0NlBFQnQvWXBLRmtVLzJTenAvMEsvL2VXakU1UytKZW1EMTY0RDcrZnZ2ClRCYTVyR2pOQWdNQkFBRUNnZ0VBQUtRTDNsNkNGNGFjUWRud21QajhrMXZFWG82VFBqeUx0ZzFkMnloZlBZd0oKcFRtWnIrYjJteW40NmR1Uk5jeEtzalVac2NnUXRjNWp1QnB4bkpHQ0NTeHpqdkdFSTE5R3dxWHJteWordm9LcwpJc2puanIyeWU2UXJMM01jQWp2bHBSRHNYUHd0N2tTTHFpV2d0eGx3SWcwaEREaWFOUHRtakIrWXJaL3R1dms1CkQzUWZWZmYyY1NLM0tBNm1EWFAxdHhTNW1YNHZqVVE5ZzJVMm9TRUNtZGhDMlpOM2tXQ0p4aFF3Sk5UY0pVdEQKRFRyUDhiNEp5M0x4SVpzMHRTa0gyZmwwOGVkZk1ZQWFnSHFhWi9ua3AxMUVDcVJsUDJCTUdYYjRPQlByYW45aQpjdzJlc1UvbXFDYTZySVpXajcrODhrK0pHV2c1M0pCbjVGR2NaMUYzS1FLQmdRRC9WNis1QVFkdTdKdFpXNXFzClRCV2o1OFFSTkVITCtsc2ZvNlBoR2FtSGVYRDdRRXRmdVdITHhIMTdzOXlDcXNkY0JoWndEN3Q0a2V3UlVkeWIKVnp5ZThxOGJsQ0Zibk1yS3IzZnB1MHJDZ2FKNGtYRlQxVDYvM3BOZ2hSWWdpQXhmOENSeHp5clZrSWdqdVdqMApqRnVhL211M1FzbXVkb0JWYUFmWEZmQTMxUUtCZ1FEOGdHb3U4b3pFRlluei9XTnFsSFk1bEYxYmpMbUNROEVvCktXNS8xdTRLcEt5bFZRdkJHamZLNEJtcElrUTk1dGR0MW1lQlBOT2VWdkRSNWEvQXJNUVFHUEUyUDl6Yis2VHcKUW5CNmZyUzU4T2dBV1VxeisvSmtuWVhBdjdCTWRlcHR5U0lJRjZGbXhnSFAwVjQ4RFJkS0FuTDVucXk3Ym11RQphSTYvOExLaEdRS0JnUUNQSmhTUWppQWhzcW9BOVpjSUF2dWEwUU1kZGdOeEhHRGJvdnpyNUZ3alpCVFA5cUtLCi9yM3g0NjFKblhNQkdrYjdzem4vQndMZHZFanhDTWk1bWJXVmtvNVMwci9Fd1dqN0tsWDZoaEtLYXV5djFUSUkKZ3FOVUk2N1J6S3EwQURHWDAyUkxIWTV3L2o4a2IveUVKTy95TzdJZG9tYTQxUnhyUlJBb0o5ZHRKUUtCZ0JhOQpRZExFaVNUSGc4cnpVTmF5VkF0UGJ6RGxkWGRqdnF0dFA4UkhpTnh3aEJQSG11MWkvUTlLSzBWdURwTThqTDRaCmh1eSttNWd3NERNbTZqTUIzQTVQRUxuLytsWGRUYmROWkcvRHBXYnhhUk5POTBsS01VUWFZNGMrUEJSR3NqdjgKMXhHL2Z3dVFYVzFudjRMTTh3SDVRbjEwYXIzZWJkUll6akkrN1BkUkFvR0FNdjZKTDdIU1pjT3lTcjgwMjBUQQp0VmRYOGlGRDZrSzFpaDNaRHJXOThpVjVvbWJ5cVdVSVhtL2hsK1Z4amhBaGtnTjl0dEVHMzZXdWNMdjZNRGduCm9wbTl0MzZRLzVxRDZPVkR5WWJZMW1HckQxUE5uaDB5VDNjNG1MNGtQTmw2SlE2MVVIRDlOcVZnS1labzlVNDMKN1p6Q2ZxeXBKS3VvYTRLeDlFbXpQZ1E9Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K",
-    "SESSIONSTORAGE": {},
+    "SESSIONSTORAGE": {
+        "e15122d79e12d1ea2d6c155805df289c403ee9811f1de1be3f544c02b26ef1589af87b6298d026caa4032aa5eb70cb5c5ec82ebf7b6c5dded57d2f3b2cd752e5": {
+            "created": "2026-07-29T08:44:39.5111084Z",
+            "domain": "TcHmiUserManagement",
+            "userName": "Engineer"
+        }
+    },
     "SHOW_CONFIGURATION_HINTS": true,
     "SHOW_MAINTENANCE_MODE": true,
     "SHUTDOWNTIMEOUT": "PT10S",
@@ -9457,6 +9463,54 @@
     "UPLOADTIMEOUT": "PT20S",
     "USEINT64STRING": true,
     "USERGROUPS": {
+        "Admin": {
+            "ENABLED": true,
+            "FILEACCESS": 3,
+            "FILES": {},
+            "SYMBOLACCESS": 0,
+            "SYMBOLS": {
+                "AddOrChangeUser": 0,
+                "ChangeUserSettings": 0,
+                "RemoveUser": 0,
+                "TcHmiUserManagement.AddUser": 0,
+                "TcHmiUserManagement.DisableUser": 0,
+                "TcHmiUserManagement.EnableUser": 0,
+                "TcHmiUserManagement.RemoveUser": 0,
+                "TcHmiUserManagement.RenameUser": 0
+            }
+        },
+        "Expert": {
+            "ENABLED": true,
+            "FILEACCESS": 3,
+            "FILES": {},
+            "SYMBOLACCESS": 0,
+            "SYMBOLS": {
+                "AddOrChangeUser": 0,
+                "ChangeUserSettings": 0,
+                "RemoveUser": 0,
+                "TcHmiUserManagement.AddUser": 0,
+                "TcHmiUserManagement.DisableUser": 0,
+                "TcHmiUserManagement.EnableUser": 0,
+                "TcHmiUserManagement.RemoveUser": 0,
+                "TcHmiUserManagement.RenameUser": 0
+            }
+        },
+        "Operator": {
+            "ENABLED": true,
+            "FILEACCESS": 3,
+            "FILES": {},
+            "SYMBOLACCESS": 0,
+            "SYMBOLS": {
+                "AddOrChangeUser": 0,
+                "ChangeUserSettings": 0,
+                "RemoveUser": 0,
+                "TcHmiUserManagement.AddUser": 0,
+                "TcHmiUserManagement.DisableUser": 0,
+                "TcHmiUserManagement.EnableUser": 0,
+                "TcHmiUserManagement.RemoveUser": 0,
+                "TcHmiUserManagement.RenameUser": 0
+            }
+        },
         "__SystemAdministrators": {
             "ENABLED": true,
             "FILEACCESS": 3,
@@ -9633,6 +9687,44 @@
     },
     "USERGROUPUSERS": {
         "TcHmiUserManagement": {
+            "Administrator": {
+                "USERGROUPUSERS_AUTO_LOGOFF": "PT5M",
+                "USERGROUPUSERS_FORCE_PASSWORD_CHANGE": false,
+                "USERGROUPUSERS_GROUPS": [
+                    "__SystemUsers",
+                    "Admin",
+                    "Expert",
+                    "Operator",
+                    "__SystemAdministrators",
+                    "__SystemGuests",
+                    "__SystemMaintenanceUsers"
+                ],
+                "USERGROUPUSERS_LOCALE": "client",
+                "USERGROUPUSERS_TIMEFORMATLOCALE": "project",
+                "USERGROUPUSERS_TIMEZONE": "project"
+            },
+            "Engineer": {
+                "USERGROUPUSERS_AUTO_LOGOFF": "PT5M",
+                "USERGROUPUSERS_FORCE_PASSWORD_CHANGE": false,
+                "USERGROUPUSERS_GROUPS": [
+                    "__SystemUsers",
+                    "Expert"
+                ],
+                "USERGROUPUSERS_LOCALE": "client",
+                "USERGROUPUSERS_TIMEFORMATLOCALE": "project",
+                "USERGROUPUSERS_TIMEZONE": "project"
+            },
+            "Oper": {
+                "USERGROUPUSERS_AUTO_LOGOFF": "PT0S",
+                "USERGROUPUSERS_FORCE_PASSWORD_CHANGE": false,
+                "USERGROUPUSERS_GROUPS": [
+                    "__SystemUsers",
+                    "Operator"
+                ],
+                "USERGROUPUSERS_LOCALE": "client",
+                "USERGROUPUSERS_TIMEFORMATLOCALE": "project",
+                "USERGROUPUSERS_TIMEZONE": "project"
+            },
             "__SystemAdministrator": {
                 "USERGROUPUSERS_AUTO_LOGOFF": "PT0S",
                 "USERGROUPUSERS_FORCE_2FA_INIT": false,
